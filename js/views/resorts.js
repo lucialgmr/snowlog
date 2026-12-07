@@ -165,7 +165,7 @@ function renderMine(body, { list, byId, visits, wish, profile, ctx }) {
   const actions = makeActions({ visits, wish, ctx });
   const map = createMap(body.querySelector("#map"));
   const layer = map ? L.layerGroup().addTo(map) : null;
-  const popup = map ? L.popup({ maxWidth: 280, className: "snow-pop" }) : null;
+  const popup = map ? L.popup({ minWidth: 230, maxWidth: 290, className: "snow-pop" }) : null;
   let openId = null;
 
   function openPopup(r) {
@@ -247,7 +247,7 @@ function renderMine(body, { list, byId, visits, wish, profile, ctx }) {
   });
 
   drawStats(); drawList(); drawMap();
-  if (map) fitTo(map, [...visits.keys(), ...wish], byId);
+  if (map) fitTo(map, visits.size ? visits.keys() : wish, byId);
 }
 
 /* ------------------------------------------------------------------ */
@@ -278,7 +278,7 @@ function renderAll(body, { list, byId, summaries, visits, wish, ctx }) {
   const actions = makeActions({ visits, wish, ctx });
   const map = createMap(body.querySelector("#map"));
   const layer = map ? L.layerGroup().addTo(map) : null;
-  const popup = map ? L.popup({ maxWidth: 280, className: "snow-pop" }) : null;
+  const popup = map ? L.popup({ minWidth: 230, maxWidth: 290, className: "snow-pop" }) : null;
   let openId = null;
   if (map) map.setView([40, 0], 2);
   if (map) map.on("popupclose", () => { openId = null; });

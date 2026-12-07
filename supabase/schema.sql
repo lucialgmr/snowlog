@@ -239,3 +239,79 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 grant execute on function public.resort_visits(uuid) to anon, authenticated;
+
+-- ---------- my closet: clothes and gear (private to the owner) ----------
+-- Categories: closed list, same as js/gear.js
+create table if not exists public.gear_items (
+  id          bigint generated always as identity primary key,
+  user_id     uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  category    text not null check (category in ('coat', 'shell', 'sweater', 'pants', 'ski_suit', 'race_suit',
+                'boots', 'skis', 'poles', 'goggles', 'helmet', 'neck', 'gloves', 'backpack', 'other')),
+  brand       text check (char_length(brand) <= 60),
+  model       text check (char_length(model) <= 80),
+  color       text check (color is null or color ~ '^#[0-9a-fA-F]{6}$'),
+  size        text check (char_length(size) <= 20),
+  notes       text check (char_length(notes) <= 300),
+  image_url   text check (image_url is null or (image_url ~ '^https://' and char_length(image_url) <= 1000)),
+  photo_path  text check (photo_path is null or char_length(photo_path) <= 200),  -- file in the "gear" bucket
+  created_at  timestamptz not null default now()
+);
+create index if not exists gear_items_user on public.gear_items (user_id);
+alter table public.gear_items enable row level security;
+
+drop policy if exists "gear: select own" on public.gear_items;
+create policy "gear: select own" on public.gear_items for select using (user_id = auth.uid());
+drop policy if exists "gear: insert own" on public.gear_items;
+create policy "gear: insert own" on public.gear_items for insert with check (user_id = auth.uid());
+drop policy if exists "gear: update own" on public.gear_items;
+create policy "gear: update own" on public.gear_items for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "gear: delete own" on public.gear_items;
+create policy "gear: delete own" on public.gear_items for delete using (user_id = auth.uid());
+
+-- Photos: private bucket, each user only touches files in the folder named after their id.
+-- Max 2 MB per file, images only.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('gear', 'gear', false, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "gear photos: select own" on storage.objects;
+create policy "gear photos: select own" on storage.objects for select
+  using (bucket_id = 'gear' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "gear photos: insert own" on storage.objects;
+create policy "gear photos: insert own" on storage.objects for insert
+  with check (bucket_id = 'gear' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "gear photos: delete own" on storage.objects;
+create policy "gear photos: delete own" on storage.objects for delete
+  using (bucket_id = 'gear' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ---------- closet image search: daily limit per user ----------
+-- Used by the Edge Function supabase/functions/gear-image-search. Each search
+-- costs money at the provider, so every user gets a small daily allowance.
+-- Change the limits here (30 searches, 100 photo downloads per day).
+create table if not exists public.gear_search_usage (
+  user_id   uuid not null references public.profiles(id) on delete cascade,
+  day       date not null default current_date,
+  searches  int not null default 0,
+  fetches   int not null default 0,
+  primary key (user_id, day)
+);
+alter table public.gear_search_usage enable row level security;  -- no policies: only the function below writes it
+
+create or replace function public.use_gear_search(p_kind text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if auth.uid() is null or p_kind not in ('search', 'fetch') then return false; end if;
+  insert into public.gear_search_usage (user_id, day) values (auth.uid(), current_date) on conflict do nothing;
+  if p_kind = 'search' then
+    update public.gear_search_usage set searches = searches + 1
+      where user_id = auth.uid() and day = current_date and searches < 30 returning searches into n;
+  else
+    update public.gear_search_usage set fetches = fetches + 1
+      where user_id = auth.uid() and day = current_date and fetches < 100 returning fetches into n;
+  end if;
+  return n is not null;
+end $$;
+
+revoke all on function public.use_gear_search(text) from public, anon;
+grant execute on function public.use_gear_search(text) to authenticated;

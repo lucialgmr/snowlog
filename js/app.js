@@ -2,9 +2,9 @@
  * App shell: header, footer, language switch and the #/ router.
  * Routes:
  *   #/                 home
- *   #/resorts          map + list of resorts
+ *   #/resorts          snow map (my resorts, days, wishlist) + all resorts
  *   #/resort/:id       resort page (ratings, reviews)
- *   #/brands           brands & shops
+ *   #/closet           my closet + mannequin
  *   #/me               my season (login required)
  *   #/u/:username      public profile
  *   #/login            log in / sign up
@@ -18,7 +18,7 @@ const routes = [
   [/^#?\/?$/, () => import("./views/home.js")],
   [/^#\/resorts$/, () => import("./views/resorts.js")],
   [/^#\/resort\/(?<id>[^/]+)$/, () => import("./views/resort.js")],
-  [/^#\/brands$/, () => import("./views/brands.js")],
+  [/^#\/closet$/, () => import("./views/closet.js")],
   [/^#\/me$/, () => import("./views/me.js")],
   [/^#\/u\/(?<username>[^/]+)$/, () => import("./views/profile.js")],
   [/^#\/login$/, () => import("./views/login.js")]
@@ -35,7 +35,7 @@ function header() {
       <a class="logo" href="#/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(CONFIG.appName)}</a>
       <nav class="nav">
         ${link("#/resorts", "nav.resorts")}
-        ${link("#/brands", "nav.brands")}
+        ${link("#/closet", "nav.closet")}
         ${ctx.user ? link("#/me", "nav.me") : ""}
       </nav>
       <div class="header-right">

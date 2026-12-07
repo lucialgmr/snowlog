@@ -1,3 +1,14 @@
 {
-  "alto-campoo": { "website": "https://altocampoo.com" }
+  "alto-campoo": {
+    "website": "https://altocampoo.com"
+  },
+  "niseko": {
+    "name": "Niseko United"
+  },
+  "lech-zuers": {
+    "name": "Lech Zürs"
+  },
+  "engelberg": {
+    "name": "Engelberg-Titlis"
+  }
 }

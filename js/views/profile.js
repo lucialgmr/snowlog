@@ -53,9 +53,9 @@ export async function render(el, params, ctx) {
       <div class="row-between"><h2>${esc(t("map.theirMap"))}</h2>
         ${canCompare && mine.size ? `<label class="check"><input type="checkbox" id="compare"> ${esc(t("map.compare"))}</label>` : ""}
       </div>
-      ${canCompare ? `<p class="muted">${esc(t("map.inCommon", { n: common }))}${mine.size ? " · " + esc(t("map.theyHaveNew", { n: visitedIds.filter(id => !mine.has(id)).length })) : ""}</p>` : ""}
+      ${canCompare ? `<p class="muted">${esc(t(common === 1 ? "map.inCommon1" : "map.inCommon", { n: common }))}${mine.size ? " · " + esc(t("map.theyHaveNew", { n: visitedIds.filter(id => !mine.has(id)).length })) : ""}</p>` : ""}
       ${s.top ? `<p class="home-mtn">${esc(t("map.theirMountain"))} <a href="#/resort/${encodeURIComponent(s.top.resort.id)}">${esc(s.top.resort.name)}</a> · ${esc(daysText(s.top.total))}</p>` : ""}
-      <div class="map-box"><div id="pmap" class="map map-big"></div>${legendHtml({ compare: canCompare })}</div>
+      <div class="map-box static"><div id="pmap" class="map map-big"></div>${legendHtml({ compare: canCompare })}</div>
       <ul class="top-list">${top.map(([r, v]) => `<li>${pip(v.total)} <a href="#/resort/${encodeURIComponent(r.id)}">${esc(r.name)}</a>${mine.has(r.id) ? ` <span class="badge">${esc(t("map.bothSkied"))}</span>` : ""}</li>`).join("")}</ul>`;
   }
 
@@ -82,7 +82,7 @@ export async function render(el, params, ctx) {
   const map = createMap(box);
   if (!map) return;
   const layer = L.layerGroup().addTo(map);
-  const popup = L.popup({ maxWidth: 260, className: "snow-pop" });
+  const popup = L.popup({ minWidth: 210, maxWidth: 270, className: "snow-pop" });
   const onClick = r => {
     const v = visits.get(r.id), m = mine.get(r.id);
     popup.setLatLng([r.lat, r.lng]).setContent(`<div class="pop">
@@ -93,9 +93,9 @@ export async function render(el, params, ctx) {
   };
   const draw = compare => drawSnowMap(layer, { byId, visits, wish, background: null, compare: compare ? mine : null, onClick });
   draw(false);
-  fitTo(map, [...visits.keys(), ...wish], byId);
+  fitTo(map, visits.size ? visits.keys() : wish, byId);
   el.querySelector("#compare")?.addEventListener("change", e => {
     draw(e.target.checked);
-    if (e.target.checked) fitTo(map, [...visits.keys(), ...wish, ...mine.keys()], byId);
+    if (e.target.checked) fitTo(map, [...visits.keys(), ...mine.keys()], byId);
   });
 }

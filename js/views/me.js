@@ -63,6 +63,7 @@ export async function render(el, _params, ctx) {
         </div>
 
         <h2>${esc(t("me.visited"))} <small class="muted">${stats.resorts}</small></h2>
+        <p><a href="#/resorts">${esc(t("map.seeMap"))} →</a></p>
         ${stats.resortIds.length ? resortChips(stats.resortIds, byId) : `<p class="muted">${esc(t("me.noVisited"))}</p>`}
 
         <h2>${esc(t("me.profile"))}</h2>

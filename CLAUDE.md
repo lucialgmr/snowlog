@@ -6,7 +6,9 @@ Goal: grow users first; monetisation (affiliate links, discount codes, premium) 
 
 Features: accounts; public/private profile with per-section privacy (stats, days calendar, visited resorts);
 ski-day diary with a July→June season heatmap; world resorts map + list; resort pages with a link to the official
-site and standardised 1–5 ratings (closed list in `js/ratings.js`); brands & shops directory (`data/brands.json`).
+site and standardised 1–5 ratings (closed list in `js/ratings.js`); snow map of visited resorts (days per resort,
+wishlist, compare with friends); "My closet": private clothes & gear by category (closed list in `js/gear.js`) with photos
+and an SVG mannequin (`js/views/mannequin.js`). `data/brands.json` feeds brand autocomplete (keeps discount/affiliate fields).
 
 ## Tech rules
 - Plain HTML/CSS/JS with ES modules, no build step, no npm dependencies in the browser. Serve with
@@ -25,9 +27,14 @@ site and standardised 1–5 ratings (closed list in `js/ratings.js`); brands & s
 - Resort data is OpenStreetMap/OpenSkiMap (ODbL): keep the attribution.
 - Never invent reviews, ratings, discount codes or affiliate links. Use clearly marked TODO placeholders.
 - Affiliate links must set `affiliate: true` so the disclosure shows.
+- Gear categories: closed list. Adding one = `js/gear.js` + check in `gear_items.category` + i18n `gear.cat.*`
+  (and `gear.searchSuffix.*`); give it a mannequin slot/shape in `js/views/mannequin.js` if it is worn.
+- Closet photos go to the private Storage bucket `gear`, in a folder named after the user id (RLS on storage.objects).
+- Paid third-party APIs (image search) only through Supabase Edge Functions (`supabase/functions/*`) with the key in
+  `supabase secrets`, logged-in users only and a per-user daily limit in the database. Never call them from the browser.
 
 ## Pages (hash router in js/app.js)
-`#/` home · `#/resorts` · `#/resort/:id` · `#/brands` · `#/me` · `#/u/:username` · `#/login`
+`#/` home · `#/resorts` · `#/resort/:id` · `#/closet` · `#/me` · `#/u/:username` · `#/login`
 
 ## Roadmap
 1. Web (now) → 2. PWA + community (friends, badges, season summary, discount codes) → 3. Store apps with Capacitor,

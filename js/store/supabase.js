@@ -20,6 +20,38 @@ async function client() {
 function check({ data, error }) { if (error) throw new Error(error.message); return data; }
 function requireUser() { if (!user) throw new Error("Not logged in"); return user.id; }
 const CAT_KEYS = RATING_CATEGORIES.map(c => c.key);
+const GEAR_FIELDS = ["category", "brand", "model", "color", "size", "notes", "image_url"];
+const BUCKET = "gear"; // private Storage bucket; files live in <user id>/...
+
+/** Calls the image search Edge Function. Errors: "unavailable" (not deployed/configured), "limit" (daily limit) */
+async function imageFn(body) {
+  if (!CONFIG.imageSearchFunction) throw new Error("unavailable");
+  const c = await client();
+  const token = (await c.auth.getSession()).data.session?.access_token;
+  if (!token) throw new Error("Not logged in");
+  let res;
+  try {
+    res = await fetch(`${CONFIG.supabaseUrl}/functions/v1/${CONFIG.imageSearchFunction}`, {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token, apikey: CONFIG.supabaseAnonKey, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+  } catch (e) { throw new Error("unavailable"); }   // not deployed (no CORS answer) or offline
+  if (res.status === 404 || res.status === 503) throw new Error("unavailable");
+  if (res.status === 429) throw new Error("limit");
+  if (!res.ok) throw new Error("search failed");
+  return res;
+}
+
+async function withPhotoUrls(c, rows) {
+  const paths = rows.map(r => r.photo_path).filter(Boolean);
+  const urls = new Map();
+  if (paths.length) {
+    const { data } = await c.storage.from(BUCKET).createSignedUrls(paths, 60 * 60);
+    for (const d of data || []) if (d.signedUrl) urls.set(d.path, d.signedUrl);
+  }
+  return rows.map(r => ({ ...r, photo_url: r.photo_path ? urls.get(r.photo_path) || null : null }));
+}
 
 export const store = {
   mode: "supabase",
@@ -159,15 +191,62 @@ export const store = {
     return { bySeason: data.by_season || {}, daysTotal: data.days_total, resortCount: data.resort_count, resortIds: data.resort_ids };
   },
 
+  /* ---------- my closet (RLS: only the owner can read or write) ---------- */
+  async listGear() {
+    if (!user) return [];
+    const c = await client();
+    const rows = check(await c.from("gear_items").select("*").eq("user_id", user.id).order("created_at", { ascending: false }));
+    return withPhotoUrls(c, rows);
+  },
+  async saveGear(item, photo = null, removePhoto = false) {
+    const id = requireUser(), c = await client();
+    const clean = {};
+    for (const k of GEAR_FIELDS) if (k in item) clean[k] = item[k] ?? null;
+    let oldPath = null;
+    if (item.id) {
+      const cur = check(await c.from("gear_items").select("photo_path").eq("id", item.id).maybeSingle());
+      oldPath = cur?.photo_path || null;
+    }
+    if (photo) {
+      const ext = photo.type === "image/png" ? "png" : "jpg";
+      const path = `${id}/${crypto.randomUUID()}.${ext}`;
+      check(await c.storage.from(BUCKET).upload(path, photo, { contentType: photo.type, upsert: false }));
+      clean.photo_path = path;
+    } else if (removePhoto) clean.photo_path = null;
+    const q = item.id
+      ? c.from("gear_items").update(clean).eq("id", item.id).select().single()
+      : c.from("gear_items").insert(clean).select().single();
+    const row = check(await q);
+    if (oldPath && (photo || removePhoto)) await c.storage.from(BUCKET).remove([oldPath]);
+    return (await withPhotoUrls(c, [row]))[0];
+  },
+  /** Automatic photo search (Edge Function). Returns [{ thumb, url, title, source }] */
+  imageSearchAvailable: Boolean(CONFIG.imageSearchFunction),
+  async searchGearImages(q, lang) {
+    const res = await imageFn({ action: "search", q, lang });
+    return (await res.json()).results || [];
+  },
+  /** Downloads a found image through the Edge Function (so it can be processed and kept). Returns a Blob */
+  async fetchGearImage(url) {
+    const res = await imageFn({ action: "fetch", url });
+    return res.blob();
+  },
+  async deleteGear(gearId) {
+    const c = await client();
+    const row = check(await c.from("gear_items").delete().eq("id", gearId).select("photo_path").maybeSingle());
+    if (row?.photo_path) await c.storage.from(BUCKET).remove([row.photo_path]);
+  },
+
   async exportMyData() {
     const id = requireUser(), c = await client();
-    const [profile, days, visited, wishlist, reviews] = await Promise.all([
+    const [profile, days, visited, wishlist, gear, reviews] = await Promise.all([
       c.from("profiles").select("*").eq("id", id).single(),
       c.from("ski_days").select("*").eq("user_id", id),
       c.from("visited").select("*").eq("user_id", id),
       c.from("wishlist").select("*").eq("user_id", id),
+      c.from("gear_items").select("*").eq("user_id", id),
       c.from("reviews").select("*").eq("user_id", id)
     ]);
-    return { profile: check(profile), days: check(days), visited: check(visited), wishlist: check(wishlist), reviews: check(reviews) };
+    return { profile: check(profile), days: check(days), visited: check(visited), wishlist: check(wishlist), gear: check(gear), reviews: check(reviews) };
   }
 };

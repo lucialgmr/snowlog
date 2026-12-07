@@ -14,11 +14,20 @@ function load() {
   try { memory = JSON.parse(localStorage.getItem(KEY)); } catch (e) { memory = null; }
   if (!memory) memory = { users: [], session: null, profiles: {}, days: [], visited: [], wishlist: [], reviews: [], reports: [], seq: 1 };
   if (!memory.wishlist) memory.wishlist = []; // older demo data
+  if (!memory.gear) memory.gear = [];
   return memory;
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) { /* private mode: keep in memory */ }
+  try { localStorage.setItem(KEY, JSON.stringify(memory)); }
+  catch (e) {
+    if (e && e.name === "QuotaExceededError") throw new Error("storage full");
+    /* private mode: keep in memory */
+  }
 }
+function blobToDataUrl(blob) {
+  return new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+}
+const GEAR_FIELDS = ["category", "brand", "model", "color", "size", "notes", "image_url"];
 function me() { return load().session; }
 function requireUser() { const id = me(); if (!id) throw new Error("Not logged in"); return id; }
 function emit() { const u = currentUserSync(); listeners.forEach(cb => cb(u)); }
@@ -234,6 +243,40 @@ export const store = {
     };
   },
 
+  /* ---------- my closet (private: only the owner sees it) ---------- */
+  async listGear() {
+    const id = me(); if (!id) return [];
+    return load().gear.filter(g => g.user_id === id)
+      .map(g => ({ ...g, photo_url: g.photo || null }))
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  },
+  /** item: fields of GEAR_FIELDS (+ id to update). photo: Blob or null; removePhoto: true to delete it */
+  async saveGear(item, photo = null, removePhoto = false) {
+    const id = requireUser(), db = load();
+    const clean = {};
+    for (const k of GEAR_FIELDS) if (k in item) clean[k] = item[k] ?? null;
+    let g = item.id ? db.gear.find(x => x.id === item.id && x.user_id === id) : null;
+    const prev = g ? { ...g } : null;
+    if (!g) { g = { id: db.seq++, user_id: id, photo: null, created_at: new Date().toISOString() }; db.gear.push(g); }
+    Object.assign(g, clean);
+    if (photo) g.photo = await blobToDataUrl(photo);
+    else if (removePhoto) g.photo = null;
+    try { save(); }
+    catch (e) { // roll back so memory matches what is stored
+      if (prev) Object.assign(g, prev); else db.gear = db.gear.filter(x => x !== g);
+      throw e;
+    }
+    return { ...g, photo_url: g.photo };
+  },
+  /** Automatic photo search needs the Supabase Edge Function: not available in demo mode */
+  imageSearchAvailable: false,
+  async searchGearImages() { throw new Error("unavailable"); },
+  async fetchGearImage() { throw new Error("unavailable"); },
+  async deleteGear(gearId) {
+    const id = requireUser(), db = load();
+    db.gear = db.gear.filter(g => !(g.id === gearId && g.user_id === id)); save();
+  },
+
   async exportMyData() {
     const id = requireUser(), db = load();
     return {
@@ -241,6 +284,7 @@ export const store = {
       days: db.days.filter(d => d.user_id === id),
       visited: db.visited.filter(v => v.user_id === id),
       wishlist: db.wishlist.filter(w => w.user_id === id),
+      gear: db.gear.filter(g => g.user_id === id),
       reviews: db.reviews.filter(r => r.user_id === id)
     };
   }

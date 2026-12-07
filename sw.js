@@ -3,7 +3,7 @@
  * Network first; falls back to the cached app shell when offline.
  * Bump VERSION when you change files to refresh the cache.
  */
-const VERSION = "snowlog-v1";
+const VERSION = "snowlog-v4";
 const SHELL = ["./", "index.html", "css/styles.css", "js/app.js", "assets/icon.svg"];
 
 self.addEventListener("install", e => {
