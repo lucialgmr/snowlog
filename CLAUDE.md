@@ -1,0 +1,34 @@
+# CLAUDE.md — context for Claude Code
+
+## Project
+Snowlog (working name): a web app for skiers and snowboarders. Owner: Lucia (speaks Spanish — reply to her in Spanish).
+Goal: grow users first; monetisation (affiliate links, discount codes, premium) is secondary but planned.
+
+Features: accounts; public/private profile with per-section privacy (stats, days calendar, visited resorts);
+ski-day diary with a July→June season heatmap; world resorts map + list; resort pages with a link to the official
+site and standardised 1–5 ratings (closed list in `js/ratings.js`); brands & shops directory (`data/brands.json`).
+
+## Tech rules
+- Plain HTML/CSS/JS with ES modules, no build step, no npm dependencies in the browser. Serve with
+  `python3 -m http.server` (modules don't load from file://).
+- Libraries only from CDN: Leaflet (map, optional — the app must work if it fails), supabase-js via esm.sh.
+- Data access ONLY through `js/store/*`. `local.js` (demo, localStorage) and `supabase.js` (production) must keep
+  the same function names and return shapes. Any new feature = add the function to BOTH.
+- Privacy is enforced in the database (RLS in `supabase/schema.sql`). Never rely on hiding things in the UI only.
+  New tables need RLS policies. Never put the service_role key in the frontend.
+- All visible text goes through `t()` in `js/i18n.js`, with both `en` and `es`.
+- Escape user content with `esc()` before inserting HTML.
+- Resort ids are permanent (reviews and days reference them). Never rename ids in `data/resorts.json`;
+  fix data in `data/resort-overrides.json`.
+- Rating categories: keep the list short and closed. Adding one = `js/ratings.js` + column in `reviews` +
+  `resort_rating_summary` view.
+- Resort data is OpenStreetMap/OpenSkiMap (ODbL): keep the attribution.
+- Never invent reviews, ratings, discount codes or affiliate links. Use clearly marked TODO placeholders.
+- Affiliate links must set `affiliate: true` so the disclosure shows.
+
+## Pages (hash router in js/app.js)
+`#/` home · `#/resorts` · `#/resort/:id` · `#/brands` · `#/me` · `#/u/:username` · `#/login`
+
+## Roadmap
+1. Web (now) → 2. PWA + community (friends, badges, season summary, discount codes) → 3. Store apps with Capacitor,
+GPS tracking, premium.

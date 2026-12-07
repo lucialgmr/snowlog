@@ -1,0 +1,12 @@
+{
+  "name": "Snowlog",
+  "short_name": "Snowlog",
+  "description": "Your life on snow: ski days, resorts and gear.",
+  "start_url": "./#/me",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1d3a",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

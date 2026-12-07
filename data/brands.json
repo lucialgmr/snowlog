@@ -1,0 +1,610 @@
+{
+ "_comment": "Edit freely. discount example: {\"text_es\": \"10% con el código\", \"text_en\": \"10% off with code\", \"code\": \"SNOWLOG10\", \"until\": \"2027-03-31\"}. Set affiliate: true when the link earns a commission (the site then shows a disclosure).",
+ "brands": [
+  {
+   "id": "atomic",
+   "name": "Atomic",
+   "categories": [
+    "gear"
+   ],
+   "country": "AT",
+   "website": "https://www.atomic.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "rossignol",
+   "name": "Rossignol",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "FR",
+   "website": "https://www.rossignol.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "salomon",
+   "name": "Salomon",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "FR",
+   "website": "https://www.salomon.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "head",
+   "name": "Head",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "AT",
+   "website": "https://www.head.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "fischer",
+   "name": "Fischer",
+   "categories": [
+    "gear"
+   ],
+   "country": "AT",
+   "website": "https://www.fischersports.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "volkl",
+   "name": "Völkl",
+   "categories": [
+    "gear"
+   ],
+   "country": "DE",
+   "website": "https://www.voelkl.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "k2",
+   "name": "K2",
+   "categories": [
+    "gear"
+   ],
+   "country": "US",
+   "website": "https://www.k2snow.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "elan",
+   "name": "Elan",
+   "categories": [
+    "gear"
+   ],
+   "country": "SI",
+   "website": "https://www.elanskis.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "dynastar",
+   "name": "Dynastar",
+   "categories": [
+    "gear"
+   ],
+   "country": "FR",
+   "website": "https://www.dynastar.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "black-crows",
+   "name": "Black Crows",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "FR",
+   "website": "https://www.black-crows.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "faction",
+   "name": "Faction",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "CH",
+   "website": "https://www.factionskis.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "burton",
+   "name": "Burton",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.burton.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "jones-snowboards",
+   "name": "Jones Snowboards",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.jonessnowboards.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "lib-tech",
+   "name": "Lib Tech",
+   "categories": [
+    "gear"
+   ],
+   "country": "US",
+   "website": "https://www.lib-tech.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "nitro",
+   "name": "Nitro",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.nitrosnowboards.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "lange",
+   "name": "Lange",
+   "categories": [
+    "gear"
+   ],
+   "country": "FR",
+   "website": "https://www.lange-boots.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "smith",
+   "name": "Smith",
+   "categories": [
+    "gear"
+   ],
+   "country": "US",
+   "website": "https://www.smithoptics.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "oakley",
+   "name": "Oakley",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.oakley.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "poc",
+   "name": "POC",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "SE",
+   "website": "https://www.pocsports.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "giro",
+   "name": "Giro",
+   "categories": [
+    "gear"
+   ],
+   "country": "US",
+   "website": "https://www.giro.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "sweet-protection",
+   "name": "Sweet Protection",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "country": "NO",
+   "website": "https://www.sweetprotection.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "the-north-face",
+   "name": "The North Face",
+   "categories": [
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.thenorthface.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "patagonia",
+   "name": "Patagonia",
+   "categories": [
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.patagonia.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "helly-hansen",
+   "name": "Helly Hansen",
+   "categories": [
+    "apparel"
+   ],
+   "country": "NO",
+   "website": "https://www.hellyhansen.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "arc-teryx",
+   "name": "Arc'teryx",
+   "categories": [
+    "apparel"
+   ],
+   "country": "CA",
+   "website": "https://arcteryx.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "picture-organic-clothing",
+   "name": "Picture Organic Clothing",
+   "categories": [
+    "apparel"
+   ],
+   "country": "FR",
+   "website": "https://www.picture-organic-clothing.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "peak-performance",
+   "name": "Peak Performance",
+   "categories": [
+    "apparel"
+   ],
+   "country": "SE",
+   "website": "https://www.peakperformance.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "norrna",
+   "name": "Norrøna",
+   "categories": [
+    "apparel"
+   ],
+   "country": "NO",
+   "website": "https://www.norrona.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia",
+   "categories": [
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.columbia.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "spyder",
+   "name": "Spyder",
+   "categories": [
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.spyder.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "volcom",
+   "name": "Volcom",
+   "categories": [
+    "apparel"
+   ],
+   "country": "US",
+   "website": "https://www.volcom.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "dope-snow",
+   "name": "Dope Snow",
+   "categories": [
+    "apparel"
+   ],
+   "country": "SE",
+   "website": "https://www.dopesnow.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "trangoworld",
+   "name": "Trangoworld",
+   "categories": [
+    "apparel"
+   ],
+   "country": "ES",
+   "website": "https://www.trangoworld.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "ternua",
+   "name": "Ternua",
+   "categories": [
+    "apparel"
+   ],
+   "country": "ES",
+   "website": "https://www.ternua.com",
+   "discount": null,
+   "affiliate": false
+  }
+ ],
+ "shops": [
+  {
+   "id": "decathlon",
+   "name": "Decathlon",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "FR",
+   "website": "https://www.decathlon.es",
+   "discount": null,
+   "affiliate": false,
+   "note": {
+    "es": "Marca propia Wedze, muy económica",
+    "en": "Own brand Wedze, very affordable"
+   }
+  },
+  {
+   "id": "el-corte-ingles",
+   "name": "El Corte Inglés",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "ES",
+   "website": "https://www.elcorteingles.es",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "intersport",
+   "name": "Intersport",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "ES",
+   "website": "https://www.intersport.es",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "forum-sport",
+   "name": "Forum Sport",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "ES",
+   "website": "https://www.forumsport.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "barrabes",
+   "name": "Barrabes",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "ES",
+   "website": "https://www.barrabes.com",
+   "discount": null,
+   "affiliate": false,
+   "note": {
+    "es": "Especialistas en esquí y montaña",
+    "en": "Ski and mountain specialists"
+   }
+  },
+  {
+   "id": "deporvillage",
+   "name": "Deporvillage",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "ES",
+   "website": "https://www.deporvillage.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "snowleader",
+   "name": "Snowleader",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "FR",
+   "website": "https://www.snowleader.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "ekosport",
+   "name": "Ekosport",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "FR",
+   "website": "https://www.ekosport.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "glisshop",
+   "name": "Glisshop",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "FR",
+   "website": "https://www.glisshop.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "blue-tomato",
+   "name": "Blue Tomato",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "AT",
+   "website": "https://www.blue-tomato.com",
+   "discount": null,
+   "affiliate": false,
+   "note": {
+    "es": "Fuerte en snowboard y freestyle",
+    "en": "Strong on snowboard and freestyle"
+   }
+  },
+  {
+   "id": "private-sport-shop",
+   "name": "Private Sport Shop",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "FR",
+   "website": "https://www.privatesportshop.com",
+   "discount": null,
+   "affiliate": false,
+   "note": {
+    "es": "Ventas flash y outlet",
+    "en": "Flash sales and outlet"
+   }
+  },
+  {
+   "id": "evo",
+   "name": "evo",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online",
+    "store"
+   ],
+   "country": "US",
+   "website": "https://www.evo.com",
+   "discount": null,
+   "affiliate": false
+  },
+  {
+   "id": "backcountry",
+   "name": "Backcountry",
+   "categories": [
+    "gear",
+    "apparel"
+   ],
+   "channels": [
+    "online"
+   ],
+   "country": "US",
+   "website": "https://www.backcountry.com",
+   "discount": null,
+   "affiliate": false
+  }
+ ]
+}
